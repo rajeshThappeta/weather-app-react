@@ -74,6 +74,16 @@ function WeatherPage() {
     <div className="weather-page-bg min-vh-100 d-flex flex-column align-items-center py-4">
       <SearchBar onSearch={handleSearch} isLoading={isLoading} />
 
+      {/* Loading and Error Feedback */}
+      {isLoading && (
+        <div className="text-center text-white fs-4 p-4 rounded-xl mb-6 d-flex align-items-center justify-content-center">
+          <div className="spinner-border me-3 text-warning" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          Fetching data for {city}...
+        </div>
+      )}
+
       {error && <div className="bg-danger text-white fs-5 p-3 rounded shadow">{error}</div>}
 
       {currentWeather && <CurrentWeatherCard data={currentWeather} city={city} />}

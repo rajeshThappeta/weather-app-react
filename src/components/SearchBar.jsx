@@ -2,7 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import "./SearchBar.css";
 
-function SearchBar({ onSearch }) {
+function SearchBar({ onSearch, isLoading }) {
   const { register, handleSubmit, reset } = useForm();
 
   const onFormSubmit = (cityObj) => {
@@ -23,7 +23,13 @@ function SearchBar({ onSearch }) {
           placeholder="🔍 Search by city name..."
         />
         <button type="submit" className="btn search-btn ms-2 px-4">
-          Search
+          {isLoading ? (
+            <div className="spinner-border text-danger" >
+              <span className="visually-hidden">Loading...</span>
+            </div>
+          ) : (
+            <span className="text-xl">→</span>
+          )}
         </button>
       </form>
     </div>
